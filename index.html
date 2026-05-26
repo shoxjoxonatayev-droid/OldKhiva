@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirim-Chiqim Hisobi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app" id="root">
+
+  <div class="screen" id="screen-home">
+    <div class="home">
+      <div class="home-logo">💰</div>
+      <h1 class="home-title">Kirim-Chiqim Hisobi</h1>
+      <p class="home-sub">Hisobingizni tanlang va PIN bilan kiring</p>
+
+      <div class="acc-grid">
+        <div class="acc-card green-card" data-acc="restaurant">
+          <div class="acc-icon">🍽️</div>
+          <div class="acc-name">Restoran</div>
+          <div class="acc-type">PIN bilan</div>
+        </div>
+        <div class="acc-card blue-card" data-acc="hotel">
+          <div class="acc-icon">🏨</div>
+          <div class="acc-name">Mehmonxona</div>
+          <div class="acc-type">PIN bilan</div>
+        </div>
+        <div class="acc-card pink-card" data-acc="personal">
+          <div class="acc-icon">👤</div>
+          <div class="acc-name">Shaxsiy</div>
+          <div class="acc-type">PIN bilan</div>
+        </div>
+      </div>
+
+      <button class="admin-btn" id="adminOpenBtn">🔐 Admin kirish</button>
+    </div>
+  </div>
+
+  <div class="screen hidden" id="screen-pin">
+    <div class="pin-screen">
+      <div class="pin-avatar" id="pinAvatar">🍽️</div>
+      <p class="screen-title" id="pinTitle">Restoran</p>
+      <p class="screen-sub">PIN kodingizni kiriting</p>
+      <div class="pin-wrap">
+        <div class="pin-dots" id="pinDots">
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+          <div class="pin-dot"></div>
+        </div>
+        <div class="pin-error" id="pinError"></div>
+        <div class="pin-grid">
+          <button class="pk" data-k="1">1</button>
+          <button class="pk" data-k="2">2</button>
+          <button class="pk" data-k="3">3</button>
+          <button class="pk" data-k="4">4</button>
+          <button class="pk" data-k="5">5</button>
+          <button class="pk" data-k="6">6</button>
+          <button class="pk" data-k="7">7</button>
+          <button class="pk" data-k="8">8</button>
+          <button class="pk" data-k="9">9</button>
+          <button class="pk" data-k="⌫">⌫</button>
+          <button class="pk" data-k="0">0</button>
+          <button class="pk" data-k="✓">✓</button>
+        </div>
+        <button class="back-link" id="pinBackBtn">← Orqaga</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen hidden" id="screen-admin-login">
+    <div class="admin-login">
+      <div class="admin-icon">🔐</div>
+      <p class="screen-title">Admin Panel</p>
+      <p class="screen-sub">Telegram ID raqamingizni kiriting</p>
+      <div class="input-group">
+        <label>Telegram ID</label>
+        <input id="tgIdInput" type="number" placeholder="" autocomplete="off" />
+      </div>
+      <div class="pin-error" id="tgError"></div>
+      <button class="primary-btn" id="tgLoginBtn">Kirish →</button>
+      <button class="back-link" id="adminBackBtn">← Orqaga</button>
+    </div>
+  </div>
+
+  <div class="screen hidden" id="screen-dash">
+    <div class="dash">
+      <div class="dash-header">
+        <div class="dash-header-left">
+          <div class="dash-avatar" id="dashAvatar">🍽️</div>
+          <div>
+            <div class="dash-title" id="dashTitle">Restoran</div>
+            <div class="dash-sub">Mening hisobim</div>
+          </div>
+        </div>
+        <button class="logout-btn" id="logoutBtn">Chiqish</button>
+      </div>
+
+      <div class="summary" id="userSummary"></div>
+
+      <div class="tabs">
+        <button class="tab on" data-tab="tx">📋 Tranzaksiyalar</button>
+        <button class="tab" data-tab="add">+ Qo'shish</button>
+        <button class="tab" data-tab="stats">📊 Statistika</button>
+      </div>
+
+      <div class="tab-content" id="userTabContent"></div>
+    </div>
+  </div>
+
+  <div class="screen hidden" id="screen-admin-dash">
+    <div class="dash">
+      <div class="dash-header">
+        <div class="dash-header-left">
+          <div class="dash-avatar">👑</div>
+          <div>
+            <div class="dash-title">Admin Panel</div>
+            <div class="dash-sub"><span class="badge" id="adminBadge">🔐 ID: ...</span></div>
+          </div>
+        </div>
+        <button class="logout-btn" id="adminLogoutBtn">Chiqish</button>
+      </div>
+
+      <div class="summary" id="adminSummary"></div>
+
+      <div class="tabs" id="adminTabs">
+        <button class="tab on" data-atab="overview">📊 Ko'rinish</button>
+        <button class="tab" data-atab="add">+ Qo'shish</button>
+        <button class="tab" data-atab="all">📋 Barchasi</button>
+        <button class="tab" data-atab="restaurant">🍽️ Restoran</button>
+        <button class="tab" data-atab="hotel">🏨 Mehmonxona</button>
+        <button class="tab" data-atab="personal">👤 Shaxsiy</button>
+        <button class="tab" data-atab="report">📊 Hisobot</button>
+      </div>
+
+      <div class="tab-content" id="adminTabContent"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
